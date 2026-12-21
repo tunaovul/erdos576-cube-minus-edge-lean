@@ -59,7 +59,7 @@ Points to note:
 - `(3 / 2 : ℝ)` is a real exponent (`Real.rpow`).
 
 The proof gives explicit constants: a graph on $n$ vertices with no copy of $Q_3 - e$ has at most
-$5(\lfloor\sqrt n\rfloor + 1)\,n \le 10\,n^{3/2}$ edges, and for $n \ge 8$ there is such a graph
+$5(\lfloor\sqrt n\rfloor + 1)\thinspace n \le 10\thinspace n^{3/2}$ edges, and for $n \ge 8$ there is such a graph
 with at least $n^{3/2}/216$ edges. No attempt was made to optimise them.
 
 ## The mathematics
@@ -76,14 +76,14 @@ $x_1 y_1 x_2 y_2 x_3 y_3$, with $u$ joined to the $x_i$ and $w$ joined to the $y
 $K_{1,1} * P_6$ without the edge $uw$.
 
 The Lean proof (`Erdos576CubeMinusEdge/Upper.lean`) is a direct version of this argument with
-$t = 1$ and $L = P_6$. Let $G$ have more than $5(\lfloor\sqrt n\rfloor + 1)\,n$ edges.
+$t = 1$ and $L = P_6$. Let $G$ have more than $5(\lfloor\sqrt n\rfloor + 1)\thinspace n$ edges.
 
 1. Deleting vertices of small degree one at a time leaves a nonempty set $S$ in which every
    vertex has at least $\delta = 5(\lfloor\sqrt n\rfloor + 1)$ neighbours (`exists_minDeg_subset`).
 2. Count the walks $u - x - y - w$ in $S$ with $u \ne w$. Each edge $xy$ is the middle of at
    least $\delta(\delta - 1)$ of them. If for every pair $u \ne w$ there were at most
    $7(|N(u)| + |N(w)|)$ adjacent pairs $(x, y)$ with $x \in N(u)$ and $y \in N(w)$
-   (neighbourhoods taken in $S$), there would be at most $14\,|S| \sum_{v \in S} d(v)$ walks,
+   (neighbourhoods taken in $S$), there would be at most $14\thinspace |S| \sum_{v \in S} d(v)$ walks,
    too few because $\delta(\delta - 1) > 14 n$. So some $u \ne w$ have more
    (`config_of_minDeg`).
 3. Deleting from $N(u)$ and $N(w)$ the vertices with at most 7 neighbours on the other side
@@ -100,7 +100,7 @@ the point-line incidence graph of the affine plane over $\mathbb F_p$ (points $(
 $y = ax + b$) has $2p^2$ vertices and $p^3$ edges, and has no 4-cycle because two points lie on at
 most one line (`Erdos576CubeMinusEdge/Lower.lean`). For $n \ge 8$, Bertrand's postulate gives a
 prime $p$ with $k < p \le 2k$, where $k = \lfloor\sqrt{n/8}\rfloor$. Then $2p^2 \le n$ and
-$216\,p^3 \ge n^{3/2}$ (`Erdos576CubeMinusEdge/Proof.lean`). This is the standard construction
+$216\thinspace p^3 \ge n^{3/2}$ (`Erdos576CubeMinusEdge/Proof.lean`). This is the standard construction
 showing $\mathrm{ex}(n; C_4) = \Omega(n^{3/2})$.
 
 ## Building
